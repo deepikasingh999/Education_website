@@ -23,11 +23,6 @@ nav {
 }
 
 nav b {
-  flex: 2;
-  font-size: 1.3rem;
-  white-space: nowrap;
-}
-nav b {
   display: flex;
   align-items: center;
   flex: 2;
@@ -126,12 +121,47 @@ input, select, textarea {
 }
 footer { margin: auto 6% 0; padding: 16px 0; border-top: 1px solid #797979; }
 
-@media (max-width: 760px) {
+/* @media (max-width: 760px) {
   nav { padding: 10px 5%; }
   #menu { display: block; }
   nav a { display: none; width: 100%; padding: 8px 0; }
   nav.open a { display: block; }
   nav.open { max-height: 90vh; overflow-y: auto; }
+  .hero { min-height: 65vh; }
+  section { padding: 30px 5% 6px; }
+  h2 { font-size: 1.65rem; }
+  #contact .btn { width: 100%; }
+} */
+
+@media (max-width: 760px) {
+  nav {
+    display: flex;
+    flex-wrap: wrap;          /* the main fix */
+    align-items: center;
+    gap: 0 10px;
+    padding: 10px 5%;
+  }
+
+  #menu {
+    display: block;
+    margin-left: auto;        /* pushes ☰ to the right */
+    cursor: pointer;
+  }
+
+  nav a { display: none; }
+
+  nav.open a {
+    display: block;
+    flex: 0 0 100%;           /* each link gets its own line */
+    padding: 10px 0;
+  }
+
+  nav.open {
+    max-height: 90vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
   .hero { min-height: 65vh; }
   section { padding: 30px 5% 6px; }
   h2 { font-size: 1.65rem; }
